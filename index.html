@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff9f5">
+  <meta name="description" content="记录在一起的日子，也把想做的小事慢慢变成回忆。">
+  <title>时光与我们</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #382a2a;
+      background: #fff9f5;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --rose: #d58e83;
+      --muted: #ad9993;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(circle at 95% 17%, rgba(253, 218, 210, .38), transparent 16rem),
+        radial-gradient(circle at 0% 85%, rgba(250, 231, 211, .42), transparent 17rem),
+        #fff9f5;
+    }
+
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    .page {
+      width: min(100% - 36px, 460px);
+      margin: 0 auto;
+      padding: max(22px, env(safe-area-inset-top)) 0 max(36px, env(safe-area-inset-bottom));
+    }
+
+    .topbar, .brand, .avatars, .section-heading, .card-top, .next-row,
+    .list-intro, .filters, .wish-row, .add-row, .date-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar, .section-heading, .card-top, .next-row, .list-intro {
+      justify-content: space-between;
+    }
+
+    .topbar { margin: 0 2px 25px; }
+    .brand { gap: 12px; }
+    .brand-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border-radius: 17px;
+      background: #f9e2dc;
+      color: #d88479;
+      font-size: 30px;
+    }
+
+    .eyebrow, .brand-title, .section-eyebrow, .section-title { display: block; }
+    .eyebrow {
+      margin-bottom: 3px;
+      color: #bd938c;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .brand-title { color: #473636; font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+    .avatars { padding-right: 2px; }
+    .avatar {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 3px solid #fff9f5;
+      border-radius: 50%;
+      font-size: 21px;
+    }
+    .avatar:first-child { z-index: 1; background: #f5e1d3; }
+    .avatar:last-child { margin-left: -13px; background: #f6e1e4; }
+
+    .anniversary {
+      position: relative;
+      overflow: hidden;
+      padding: 25px 24px 21px;
+      border-radius: 25px;
+      background: linear-gradient(137deg, #f8dcd5 0%, #f5d2cd 55%, #f8e3d8 100%);
+      box-shadow: 0 14px 34px rgba(173, 112, 103, .15);
+      color: #583d3a;
+    }
+    .anniversary::after {
+      position: absolute;
+      right: -20px;
+      bottom: -63px;
+      color: rgba(255, 250, 246, .24);
+      content: "♡";
+      font: 150px/1 Georgia, serif;
+      transform: rotate(-12deg);
+      pointer-events: none;
+    }
+    .card-label { color: #805c56; font-size: 14px; font-weight: 600; }
+    .sparkle { color: rgba(160, 105, 97, .55); font-size: 19px; }
+    .days-line { display: flex; align-items: baseline; gap: 8px; margin-top: 16px; }
+    .days-number {
+      color: #633f3d;
+      font: 700 clamp(68px, 20vw, 82px)/.95 Georgia, "Times New Roman", serif;
+      letter-spacing: -4px;
+    }
+    .days-unit { color: #805b55; font-size: 23px; font-weight: 600; }
+    .hero-caption { margin: 9px 0 0; color: #896661; font-size: 14px; }
+    .divider { height: 1px; margin: 22px 0 16px; background: rgba(130, 87, 80, .16); }
+    .next-title, .next-date { display: block; }
+    .next-title { margin-bottom: 5px; color: #896661; font-size: 12px; }
+    .next-date { color: #674745; font-size: 15px; font-weight: 600; }
+    .countdown { display: flex; align-items: baseline; gap: 4px; color: #875e59; }
+    .countdown-number { color: #ad645e; font: 700 29px Georgia, serif; }
+    .countdown-unit { font-size: 12px; }
+    .date-row {
+      gap: 8px;
+      margin-top: 18px;
+      color: #896661;
+      font-size: 12px;
+    }
+    .date-input {
+      width: 138px;
+      padding: 5px 8px;
+      border: 1px solid rgba(130, 87, 80, .2);
+      border-radius: 9px;
+      outline-color: #d58e83;
+      background: rgba(255, 255, 255, .36);
+      color: #674745;
+      font-size: 12px;
+    }
+
+    .section-heading { align-items: flex-end; margin: 31px 2px 15px; }
+    .section-eyebrow { margin-bottom: 5px; color: #c49a91; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+    .section-title { color: #463635; font-size: 22px; font-weight: 700; }
+    .progress-badge { padding: 6px 12px; border-radius: 20px; background: #f6e9e3; color: #a76e66; font-size: 13px; font-weight: 600; }
+
+    .list-card {
+      padding: 21px 19px 15px;
+      border: 1px solid rgba(228, 202, 193, .54);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .9);
+      box-shadow: 0 10px 28px rgba(125, 87, 78, .06);
+    }
+    .list-heading, .list-subtitle { display: block; }
+    .list-heading { margin-bottom: 6px; color: #53403e; font-size: 15px; font-weight: 700; }
+    .list-subtitle { color: #ad9993; font-size: 12px; }
+    .progress-ring {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border: 1px solid #f1d8d1;
+      border-radius: 50%;
+      background: #fff8f4;
+      color: #d88e83;
+      font-size: 19px;
+    }
+    .filters { gap: 8px; margin: 18px 0 7px; }
+    .filter {
+      padding: 6px 12px;
+      border: 0;
+      border-radius: 18px;
+      background: #faf6f3;
+      color: #a7948f;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .filter.active { background: #f5e2dc; color: #a9625d; font-weight: 600; }
+    .wish-list { margin-bottom: 8px; }
+    .wish-row { min-height: 54px; gap: 11px; border-bottom: 1px solid #f3eeeb; }
+    .check {
+      display: grid;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      padding: 0;
+      border: 1.5px solid #e8c8c0;
+      border-radius: 50%;
+      background: white;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .check.done { border-color: #d58e83; background: #d58e83; }
+    .wish-title { flex: 1; overflow-wrap: anywhere; color: #62504c; font-size: 14px; }
+    .wish-title.done { color: #b8aaa5; text-decoration: line-through; }
+    .delete {
+      width: 32px;
+      height: 38px;
+      border: 0;
+      background: transparent;
+      color: #c4afaa;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .empty-state { padding: 25px 6px; color: #ad9993; font-size: 13px; text-align: center; }
+    .empty-heart { display: block; margin-bottom: 6px; color: #dca39a; font-size: 26px; }
+    .add-row { gap: 10px; margin-top: 13px; padding: 7px 7px 7px 13px; border: 1px solid #f0e2dd; border-radius: 13px; }
+    .wish-input { flex: 1; min-width: 0; height: 37px; border: 0; outline: none; background: transparent; color: #594644; font-size: 13px; }
+    .wish-input::placeholder { color: #c1b0ab; }
+    .add-button { width: 38px; height: 38px; border: 0; border-radius: 11px; background: var(--rose); box-shadow: 0 5px 11px rgba(190, 119, 108, .2); color: white; font-size: 25px; cursor: pointer; }
+    .local-note { display: block; margin-top: 12px; color: #c2ada7; font-size: 11px; text-align: center; }
+    .footer { margin: 25px 0 0; color: #b69e98; font-size: 12px; text-align: center; }
+    .footer-heart { color: #d58e83; }
+    .status { min-height: 18px; margin-top: 7px; color: #a9625d; font-size: 12px; text-align: center; }
+
+    @media (max-width: 360px) {
+      .page { width: calc(100% - 28px); }
+      .anniversary { padding-right: 19px; padding-left: 19px; }
+      .list-card { padding-right: 15px; padding-left: 15px; }
+      .date-input { width: 128px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">♡</div>
+        <div>
+          <span class="eyebrow">OUR LITTLE WORLD</span>
+          <span class="brand-title">时光与我们</span>
+        </div>
+      </div>
+      <div class="avatars" aria-label="情侣头像">
+        <span class="avatar">🧸</span><span class="avatar">🐰</span>
+      </div>
+    </header>
+
+    <section class="anniversary" aria-label="在一起的纪念日">
+      <div class="card-top">
+        <span class="card-label">♥　在一起的每一天</span>
+        <span class="sparkle" aria-hidden="true">✦</span>
+      </div>
+      <div class="days-line">
+        <span class="days-number" id="days-together">—</span>
+        <span class="days-unit">天</span>
+      </div>
+      <p class="hero-caption">已经认真喜欢彼此 <strong id="years-together">—</strong> 年啦</p>
+      <div class="divider"></div>
+      <div class="next-row">
+        <div>
+          <span class="next-title">下一次周年纪念</span>
+          <span class="next-date" id="next-date">—</span>
+        </div>
+        <div class="countdown">
+          <span class="countdown-number" id="countdown-days">—</span>
+          <span class="countdown-unit">天后</span>
+        </div>
+      </div>
+      <label class="date-row" for="start-date">
+        <span>我们的纪念日</span>
+        <input class="date-input" id="start-date" type="date" aria-label="设置在一起的日期">
+      </label>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <span class="section-eyebrow">LITTLE THINGS, TOGETHER</span>
+        <span class="section-title">我们的心愿清单</span>
+      </div>
+      <span class="progress-badge"><span id="completed-count">0</span> / <span id="total-count">0</span></span>
+    </section>
+
+    <section class="list-card" aria-label="共同心愿清单">
+      <div class="list-intro">
+        <div>
+          <span class="list-heading">一起完成一件小事吧</span>
+          <span class="list-subtitle">把想做的事，慢慢变成回忆。</span>
+        </div>
+        <span class="progress-ring" aria-hidden="true">♥</span>
+      </div>
+      <div class="filters" role="group" aria-label="筛选心愿">
+        <button class="filter active" data-filter="all" type="button" aria-pressed="true">全部</button>
+        <button class="filter" data-filter="todo" type="button" aria-pressed="false">待完成</button>
+        <button class="filter" data-filter="done" type="button" aria-pressed="false">已完成</button>
+      </div>
+      <div class="wish-list" id="wish-list"></div>
+      <form class="add-row" id="add-form">
+        <input class="wish-input" id="wish-input" maxlength="40" autocomplete="off" placeholder="写下一件想和 TA 做的事…" aria-label="新心愿">
+        <button class="add-button" type="submit" aria-label="添加心愿">＋</button>
+      </form>
+      <span class="local-note">♡ 心愿清单只保存在这台设备里</span>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </section>
+    <footer class="footer">每个普通的今天，都因为有你而特别 <span class="footer-heart">♥</span></footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const WISHES_KEY = "couple-mini-wishes";
+      const DATE_KEY = "couple-mini-start-date";
+      const DEFAULT_DATE = "2022-10-14";
+      const DEFAULT_WISHES = [
+        { id: "wish-1", title: "一起去看海边的日落", done: false },
+        { id: "wish-2", title: "做一顿属于我们的晚餐", done: true },
+        { id: "wish-3", title: "周末去逛一次花市", done: false },
+        { id: "wish-4", title: "拍一张新的合照", done: false }
+      ];
+
+      const dateInput = document.getElementById("start-date");
+      const wishList = document.getElementById("wish-list");
+      const wishInput = document.getElementById("wish-input");
+      const status = document.getElementById("status");
+      let activeFilter = "all";
+      let wishes = DEFAULT_WISHES.map((wish) => ({ ...wish }));
+
+      function readStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch {
+          status.textContent = "浏览器暂不允许本地保存，请检查微信的网页存储设置。";
+          return null;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+          return true;
+        } catch {
+          status.textContent = "保存失败，请检查设备存储空间或微信网页权限。";
+          return false;
+        }
+      }
+
+      function parseDate(value) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+        if (!match) return null;
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+        const result = new Date(year, month - 1, day, 12);
+        if (result.getFullYear() !== year || result.getMonth() !== month - 1 || result.getDate() !== day) return null;
+        return { year, month, day };
+      }
+
+      function calendarDay(date) {
+        return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+      }
+
+      function makeAnniversary(year, month, day) {
+        const lastDay = new Date(year, month, 0).getDate();
+        return new Date(year, month - 1, Math.min(day, lastDay), 12);
+      }
+
+      function formatDate(date) {
+        return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;
+      }
+
+      function renderAnniversary() {
+        const start = parseDate(dateInput.value);
+        const today = new Date();
+        if (!start) {
+          status.textContent = "请选择一个有效的纪念日。";
+          return;
+        }
+        const todayDay = calendarDay(today);
+        const startDay = Date.UTC(start.year, start.month - 1, start.day);
+        if (startDay > todayDay) {
+          status.textContent = "纪念日不能晚于今天。";
+          return;
+        }
+
+        const thisYear = makeAnniversary(today.getFullYear(), start.month, start.day);
+        const years = todayDay >= calendarDay(thisYear)
+          ? today.getFullYear() - start.year
+          : today.getFullYear() - start.year - 1;
+        const next = calendarDay(thisYear) > todayDay
+          ? thisYear
+          : makeAnniversary(today.getFullYear() + 1, start.month, start.day);
+
+        document.getElementById("days-together").textContent = String(Math.floor((todayDay - startDay) / 86400000) + 1);
+        document.getElementById("years-together").textContent = String(years);
+        document.getElementById("next-date").textContent = formatDate(next);
+        document.getElementById("countdown-days").textContent = String(Math.round((calendarDay(next) - todayDay) / 86400000));
+      }
+
+      function renderWishes() {
+        const visible = wishes.filter((wish) => (
+          activeFilter === "todo" ? !wish.done
+            : activeFilter === "done" ? wish.done
+              : true
+        ));
+        document.getElementById("completed-count").textContent = String(wishes.filter((wish) => wish.done).length);
+        document.getElementById("total-count").textContent = String(wishes.length);
+
+        if (visible.length === 0) {
+          const message = activeFilter === "done"
+            ? "还没有完成的心愿，再一起加油呀"
+            : activeFilter === "todo"
+              ? "待完成清单空空的，享受已完成的小幸福吧"
+              : "清单空空的，写下你们想做的事吧";
+          wishList.innerHTML = `<div class="empty-state"><span class="empty-heart">♡</span>${message}</div>`;
+          return;
+        }
+
+        wishList.replaceChildren(...visible.map((wish) => {
+          const row = document.createElement("div");
+          row.className = "wish-row";
+
+          const check = document.createElement("button");
+          check.className = `check${wish.done ? " done" : ""}`;
+          check.type = "button";
+          check.setAttribute("aria-label", wish.done ? `标记未完成：${wish.title}` : `标记完成：${wish.title}`);
+          check.setAttribute("aria-pressed", String(wish.done));
+          check.textContent = wish.done ? "✓" : "";
+          check.addEventListener("click", () => updateWish(wish.id, { done: !wish.done }));
+
+          const title = document.createElement("span");
+          title.className = `wish-title${wish.done ? " done" : ""}`;
+          title.textContent = wish.title;
+
+          const remove = document.createElement("button");
+          remove.className = "delete";
+          remove.type = "button";
+          remove.setAttribute("aria-label", `删除心愿：${wish.title}`);
+          remove.textContent = "×";
+          remove.addEventListener("click", () => removeWish(wish.id));
+
+          row.append(check, title, remove);
+          return row;
+        }));
+      }
+
+      function saveWishes(nextWishes) {
+        if (writeStorage(WISHES_KEY, JSON.stringify(nextWishes))) {
+          wishes = nextWishes;
+          renderWishes();
+        }
+      }
+
+      function updateWish(id, changes) {
+        saveWishes(wishes.map((wish) => wish.id === id ? { ...wish, ...changes } : wish));
+      }
+
+      function removeWish(id) {
+        saveWishes(wishes.filter((wish) => wish.id !== id));
+      }
+
+      document.querySelectorAll(".filter").forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.filter;
+          document.querySelectorAll(".filter").forEach((item) => {
+            const active = item === button;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-pressed", String(active));
+          });
+          renderWishes();
+        });
+      });
+
+      document.getElementById("add-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const title = wishInput.value.trim();
+        if (!title) {
+          status.textContent = "先写下一件小心愿吧。";
+          wishInput.focus();
+          return;
+        }
+        status.textContent = "";
+        saveWishes([{ id: `wish-${Date.now()}`, title, done: false }, ...wishes]);
+        wishInput.value = "";
+      });
+
+      dateInput.addEventListener("change", () => {
+        const parsed = parseDate(dateInput.value);
+        if (!parsed || calendarDay(new Date(parsed.year, parsed.month - 1, parsed.day)) > calendarDay(new Date())) {
+          status.textContent = "请选择今天或更早的有效日期。";
+          return;
+        }
+        if (writeStorage(DATE_KEY, dateInput.value)) {
+          status.textContent = "";
+          renderAnniversary();
+        }
+      });
+
+      const storedDate = readStorage(DATE_KEY);
+      dateInput.value = storedDate && parseDate(storedDate) ? storedDate : DEFAULT_DATE;
+      const storedWishes = readStorage(WISHES_KEY);
+      if (storedWishes) {
+        try {
+          const parsed = JSON.parse(storedWishes);
+          if (Array.isArray(parsed) && parsed.every((wish) => (
+            wish && typeof wish.id === "string"
+            && typeof wish.title === "string"
+            && typeof wish.done === "boolean"
+          ))) wishes = parsed;
+        } catch {
+          status.textContent = "保存的心愿数据无法读取，已载入示例清单。";
+        }
+      } else {
+        writeStorage(WISHES_KEY, JSON.stringify(wishes));
+      }
+
+      renderAnniversary();
+      renderWishes();
+    })();
+  </script>
+</body>
+</html>
